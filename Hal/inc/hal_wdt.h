@@ -1,7 +1,7 @@
 /*
  * hal_wdt.h
  *
- * Independent Watchdog (IWDG) driver — trimmed for frtag2_bootloader (no
+ * Independent Watchdog (IWDG) driver — trimmed for frtag3_bootloader (no
  * sleep-current-test variants; the bootloader never sleeps).
  */
 

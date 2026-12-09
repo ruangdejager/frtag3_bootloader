@@ -33,9 +33,9 @@
 /**
   * @brief This is the list of modules to be used in the HAL driver
   */
-/* Trimmed for frtag2_bootloader: only the modules the bootloader actually
+/* Trimmed for frtag3_bootloader: only the modules the bootloader actually
  * uses. No RTOS (USE_RTOS below), no ADC/UART/TIM/EXTI (unused peripherals
- * from frtag2's board pinout) — just clocks/GPIO/PWR/CORTEX for boot, FLASH
+ * from frtag3's board pinout) — just clocks/GPIO/PWR/CORTEX for boot, FLASH
  * for internal-flash programming, SPI for the external NOR flash, RTC for
  * the TAMP backup registers, and IWDG to kick during the erase/program loop. */
 #define HAL_MODULE_ENABLED

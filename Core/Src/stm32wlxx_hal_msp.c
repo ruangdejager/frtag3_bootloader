@@ -1,10 +1,10 @@
 /*
  * stm32wlxx_hal_msp.c
  *
- * MSP init for frtag2_bootloader — trimmed to the two peripherals the
+ * MSP init for frtag3_bootloader — trimmed to the two peripherals the
  * bootloader actually uses (RTC, for the TAMP backup registers; SPI2, for
  * the external NOR flash). The ADC/UART/SPI1(ACC) Msp blocks CubeMX
- * generates from frtag2's full board pinout are not needed here.
+ * generates from frtag3's full board pinout are not needed here.
  */
 
 #include "main.h"

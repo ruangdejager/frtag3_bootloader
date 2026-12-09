@@ -44,10 +44,10 @@ _Min_Stack_Size = 0x400; /* required amount of stack */
 /* Memories definition.
  *
  * This bootloader occupies only the first 20 KB of internal flash
- * (0x08000000-0x08004FFF); the frtag2 application links at 0x08005000.
+ * (0x08000000-0x08004FFF); the frtag3 application links at 0x08005000.
  * These numbers must stay in sync with OTA_BOOTLOADER_SIZE / OTA_APP_BASE_ADDR
- * in fr_bootloader/inc/OtaStore_Config.h (and frtag2's own copy of the same
- * file, and its STM32WLE5CCUX_FLASH.ld).
+ * in fr_bootloader/inc/Fota_Config.h (and frtag3's fr_app/Worker/Fota/Fota_Config.h
+ * and its STM32WLE5CCUX_FLASH.ld).
  */
 BOOTLOADER_SIZE = 20K;
 

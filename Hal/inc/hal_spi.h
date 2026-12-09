@@ -2,7 +2,7 @@
  * hal_spi.h
  *
  * SPI2 driver for the external NOR flash (AT25EU0041A). Ported from
- * frtag2's Hal/inc/hal_spi.h with the accelerometer bus (SPI1), the
+ * frtag3's Hal/inc/hal_spi.h with the accelerometer bus (SPI1), the
  * deep-power-down "ensure awake" tracking and the MicroSD alt-population
  * dropped — none apply to a bootloader that runs once, does one job and
  * resets.

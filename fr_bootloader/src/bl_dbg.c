@@ -3,7 +3,7 @@
  *
  * See bl_dbg.h. USART2, PA2 (TX only — nothing needs to talk back to the
  * bootloader), 115200 8N1, polled TXE. BRR computed for 48 MHz PCLK1
- * (matches SystemClock_Config's PLL output, same tree as frtag2's app).
+ * (matches SystemClock_Config's PLL output, same tree as frtag3's app).
  */
 
 #include "bl_dbg.h"

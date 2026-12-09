@@ -1,29 +1,35 @@
 /*
  * Fota_Config.h
  *
- * SYNCED COPY — this file must be kept byte-identical to
- * frtag2_bootloader/fr_bootloader/inc/Fota_Config.h. It is the single
- * source of truth for the flash layout and handoff contract shared
- * between the application and the bootloader; update both copies
- * together.
+ * PARTLY SHARED with frtag3/fr_app/Worker/Fota/Fota_Config.h. The flash
+ * layout and the application/bootloader handoff contract live in both
+ * copies and MUST stay identical in both: the internal flash split, the
+ * scratchpad and metadata addresses, the metadata record offsets, magic and
+ * markers, OTA_BOOT_MAGIC and the backup-register usage, OTA_FW_INFO_ADDR,
+ * OTA_FW_INFO_OFFSET and FwVersion_t. Any change to one of those has to be
+ * made in both files together, because a bootloader in the field reads them
+ * from its own copy. The files are not byte-identical: the app copy carries
+ * application-only blocks and longer comments the bootloader never reads.
+ * Keep the contract constants equal; do not try to re-sync byte for byte.
  *
  * The OTA file is the raw application binary — the very same bytes that
  * get programmed into internal flash at OTA_APP_BASE_ADDR — hosted
- * publicly on GitHub Pages at
- *   https://ruangdejager.github.io/farmranger-firmware/frtag2-firmware/latest.bin
- * and pointed to by a sibling version.json. The fr9 fetches version.json,
- * decides based on the tag's own current version, then downloads
- * latest.bin to the modem filesystem and streams it byte-for-byte to the
- * primary over UART. On the primary each block is written straight into
- * the external scratchpad at the same offset (file offset N -> scratch
- * offset N); no encoding, no address remap. Validation is an 8-bit XOR
- * over the full image; a metadata record plus a backup-register boot
- * flag hand the image to the bootloader, which programs internal flash
- * and jumps to the application.
+ * publicly on GitHub Pages under
+ *   https://ruangdejager.github.io/farmranger-firmware/frtag3-firmware/
+ * as frtag3_<M>_<m>_<p>.bin, named by a sibling version.json. The fr9
+ * fetches version.json, decides based on the tag's own current version,
+ * downloads the .bin to the modem filesystem and streams it byte-for-byte
+ * to the primary over UART. On the primary each block is written straight
+ * into the external scratchpad at the same offset (file offset N ->
+ * scratch offset N); no encoding, no address remap. Validation is an 8-bit
+ * XOR over the full image plus the image's own fw_info; a metadata record
+ * plus a backup-register boot flag hand the image to the bootloader, which
+ * programs internal flash transactionally (see main.c) and jumps to the
+ * application.
  *
  * ---- Internal flash map (STM32WLE5CC, 256 KB, 2 KB pages) ----
  *
- *   0x08000000 - 0x08004FFF   bootloader (20 KB, frtag2_bootloader project)
+ *   0x08000000 - 0x08004FFF   bootloader (20 KB, frtag3_bootloader project)
  *   0x08005000 - 0x0803FFFF   application (236 KB)
  *
  * ---- External NOR map (AT25EU0041A, 512 KB, 4 KB sectors) ----
@@ -31,7 +37,8 @@
  *   0x00000 - 0x3AFFF   OTA image scratchpad (sectors 0-58, 236 KB;
  *                       scratch offset N maps to OTA_APP_BASE_ADDR + N)
  *   0x3B000 - 0x3BFFF   OTA metadata (sector 59)
- *   0x3C000 - 0x7FFFF   text log (sectors 60-127; see Services/Log/Log.h)
+ *   0x3C000 - 0x7FFFF   application-owned (text log, flash self-test; the
+ *                       bootloader never reads above the metadata sector)
  *
  * ---- Metadata record (at OTA_META_ADDR) ----
  *
@@ -60,6 +67,12 @@
  *   handling needed), then clears BKP0R and jumps to the app. On any
  *   mismatch or same-or-older version it clears BKP0R and jumps to the
  *   existing application unchanged.
+ *
+ *   frtag3_bootloader v2 adds: the staged image's own fw_info (scratch +
+ *   OTA_FW_INFO_OFFSET) must equal fwVersion; page 0 is erased first and
+ *   programmed last, so an unfinished install reads as version 0 and is
+ *   redone on the next boot; and it jumps only to an app whose vector table
+ *   passes a sanity check, otherwise it resets and retries.
  *
  *   This deliberately does NOT use a backup register for the installed
  *   version (an earlier revision did, via TAMP->BKP3R written by the app
@@ -114,7 +127,8 @@
  * table (83 entries * 4 B = 332 B on this build) with margin for growth.
  * An erased app region reads back {0xFFFF,0xFFFF,0xFFFF} — the bootloader
  * treats that as "no app installed" (version 0), not as a huge version. */
-#define OTA_FW_INFO_ADDR         (OTA_APP_BASE_ADDR + 0x200UL)
+#define OTA_FW_INFO_OFFSET       0x200UL   /* same record, offset within an image */
+#define OTA_FW_INFO_ADDR         (OTA_APP_BASE_ADDR + OTA_FW_INFO_OFFSET)
 
 typedef struct
 {

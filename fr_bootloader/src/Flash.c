@@ -2,7 +2,7 @@
  * Flash.c
  *
  * AT25EU0041A SPI NOR flash device driver — bootloader port.
- * Follows the fr9/frtag2 flash.c command pattern (JEDEC-compatible command
+ * Follows the fr9/frtag3 flash.c command pattern (JEDEC-compatible command
  * set). Only the operations the bootloader needs are ported: init, read,
  * page write and sector erase (write is needed only for the CONSUMED
  * marker byte; the scratch image itself is only ever read here — the

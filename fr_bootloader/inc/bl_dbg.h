@@ -1,8 +1,8 @@
 /*
  * bl_dbg.h
  *
- * Minimal polling-only debug UART for frtag2_bootloader — USART2 (the same
- * debug port frtag2's own app uses, PA2 TX), bare-register, no HAL_UART
+ * Minimal polling-only debug UART for frtag3_bootloader — USART2 (the same
+ * debug port frtag3's own app uses, PA2 TX), bare-register, no HAL_UART
  * driver and no libc stdio (both would eat into the 20 KB budget). Just
  * enough to see which branch the OTA logic took on a given boot: metadata
  * valid/consumed, computed vs. stored XOR-8, program result.

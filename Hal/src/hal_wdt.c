@@ -1,7 +1,7 @@
 /*
  * hal_wdt.c
  *
- * Independent Watchdog (IWDG) driver — ported verbatim from frtag2's
+ * Independent Watchdog (IWDG) driver — ported verbatim from frtag3's
  * Hal/src/hal_wdt.c, minus the sleep-current-test prescaler variants
  * (the bootloader never sleeps).
  *

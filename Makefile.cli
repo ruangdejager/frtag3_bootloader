@@ -1,10 +1,10 @@
 # Makefile.cli
 #
-# CLI build for frtag2_bootloader — verification build outside CubeIDE.
+# CLI build for frtag3_bootloader — verification build outside CubeIDE.
 # CubeIDE's own Debug/ build (via .cproject) is the normal way to build this
 # project; this file just lets the build be checked without the IDE.
 
-TARGET   = frtag2_bootloader
+TARGET   = frtag3_bootloader
 BUILD    = build
 
 CC       = arm-none-eabi-gcc
@@ -27,7 +27,12 @@ INCLUDES = -ICore/Inc -IHal -IHal/inc -Ifr_bootloader/inc \
 
 DEFS = -DCORE_CM4 -DUSE_HAL_DRIVER -DSTM32WLE5xx
 
-CFLAGS = -mcpu=cortex-m4 -std=gnu11 -g3 -O0 $(DEFS) $(INCLUDES) \
+# -Og, matching the CubeIDE Debug configuration (.cproject). The Debug build
+# is the one frtag3's release script packs into the combined hex, and at -O0
+# the bootloader no longer fits its 20 KB region once the transactional
+# install was added (frtag2's -O0 image was already 18.7 KB of 20 KB). -Og
+# keeps it debuggable at ~13.7 KB, leaving room for the planned image CRC.
+CFLAGS = -mcpu=cortex-m4 -std=gnu11 -g3 -Og $(DEFS) $(INCLUDES) \
          -ffunction-sections -fdata-sections -Wall \
          --specs=nano.specs -mfloat-abi=soft -mthumb
 

@@ -2,7 +2,7 @@
  * Flash.h
  *
  * AT25EU0041A SPI NOR flash device driver — bootloader-side port of
- * frtag2's fr_app/Device/Flash/Flash.c, minus its RTOS delay/dbg_log
+ * frtag3's fr_app/Device/Flash/Flash.c, minus its RTOS delay/dbg_log
  * dependencies (HAL_Delay/HAL_GetTick in place of osDelay/osKernelGetTickCount;
  * no logging).
  */

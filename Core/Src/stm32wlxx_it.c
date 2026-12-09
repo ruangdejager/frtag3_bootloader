@@ -1,7 +1,7 @@
 /*
  * stm32wlxx_it.c
  *
- * Interrupt service routines for frtag2_bootloader. The bootloader runs
+ * Interrupt service routines for frtag3_bootloader. The bootloader runs
  * entirely polled (no peripheral interrupts enabled), so only the Cortex-M4
  * fault handlers and the SysTick handler HAL_Init() relies on are provided
  * (the TIM16-based HAL timebase this .ioc generates for RTOS builds is not

@@ -1,7 +1,8 @@
 /*
  * Flash_Config.h
  *
- * SYNCED COPY — kept identical to frtag2's fr_app/Device/Flash/Flash_Config.h.
+ * Subset of frtag3's fr_app/Device/Flash/Flash_Config.h (same part, same
+ * command codes); geometry and command values must match it.
  *
  * AT25EU0041A-SSHN-T — 4 Mbit (512 KB) SPI NOR flash
  * Manufacturer: Adesto/Dialog (ID 0x1F)
