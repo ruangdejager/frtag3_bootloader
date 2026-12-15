@@ -15,8 +15,9 @@
  * The OTA file is the raw application binary — the very same bytes that
  * get programmed into internal flash at OTA_APP_BASE_ADDR — hosted
  * publicly on GitHub Pages under
- *   https://ruangdejager.github.io/farmranger-firmware/frtag3-firmware/
- * as frtag3_<M>_<m>_<p>.bin, named by a sibling version.json. The fr9
+ *   https://ruangdejager.github.io/frtag-firmware-dev/frtag3-firmware/
+ * (production; a staging fr9 reads frtag3-firmware-staging beside it) as
+ * frtag3_<M>_<m>_<p>.bin, named by a sibling version.json. The fr9
  * fetches version.json, decides based on the tag's own current version,
  * downloads the .bin to the modem filesystem and streams it byte-for-byte
  * to the primary over UART. On the primary each block is written straight
